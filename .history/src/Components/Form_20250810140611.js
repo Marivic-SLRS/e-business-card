@@ -1,0 +1,47 @@
+import React from 'react'
+import '../Assets/Form.css';
+import { userInfo } from './Content';
+
+function Form() {
+  return (
+    <div className='left-container'>
+        <form>
+            <h3>Information Form</h3>
+
+            <label>Full Name:
+              <input type='text' 
+                onChange={e => setuserInformation({...userInformation, fullname:e.target.value})}/>
+            </label>
+
+            <label>Position:
+              <input type='text' 
+              onChange={ e => setuserInformation({...user})}/>
+            </label>
+s
+            <label>Company:
+              <input type='text' />
+            </label>
+
+             <label>Contact #:
+              <input type='text' />
+            </label>
+
+            <label > Address:
+              <input type='text' />
+            </label>
+
+            <label > Profile Picture:
+              <input type='file' accept='image/png'/>
+            </label>
+
+
+
+          <button>Create eBusiness Card</button>
+
+
+        </form>
+    </div>
+  )
+}
+
+export default Form

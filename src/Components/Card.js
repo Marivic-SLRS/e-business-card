@@ -1,8 +1,51 @@
 import React from 'react'
+import '../Assets/Card.css'
+import { userInfo } from './Content'
+import { useContext } from 'react'
 
 function Card() {
+
+  const { userInformation, showCard} = useContext(userInfo);
+
+
   return (
-    <div>Card</div>
+    <div className='card-container'>
+      <h3>eBusiness Card</h3>
+      
+      {showCard && 
+        <div className='card'>
+              <div className='info'>
+                {userInformation.fullname}<br/>
+                {userInformation.position}<br/>
+                {userInformation.company}<br/>
+                {userInformation.contact}<br/>
+                {userInformation.address}<br/>
+
+                  
+              </div>
+              <div className='image'>
+
+              </div>
+        </div>
+      }
+
+
+
+
+      <p>Fill up the form</p>
+
+
+
+
+
+
+
+
+
+      
+
+
+    </div>
   )
 }
 

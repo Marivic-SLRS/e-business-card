@@ -1,12 +1,37 @@
-
-
+import './Assets/App.css';
+import Form from './Components/Form';
+import Card from './Components/Card';
+import Nav from './Components/Nav';
+import {userInfo} from './Components/Content.js'
+import { useState } from 'react';
 
 function App() {
+  const [userInformation , setuserInformation] = useState({
+    fullname: null ,
+    position: null , 
+    company: null ,
+    contact: null ,
+    address: null ,
+    dp: null
+  });
+
+  const [showCard , setShowCard] = useState(false);
+
+
   return (
-    <div>
-      <Form />
-      <Card />
-    </div>
+    <>
+      <Nav/>
+      <div className='container'>
+      
+      
+     <userInfo.Provider value={{userInformation, setuserInformation, showCard,setShowCard}}>
+        <Form />
+        <Card />
+     </userInfo.Provider>
+      
+     </div>
+    </>
+   
    
   );
 }
