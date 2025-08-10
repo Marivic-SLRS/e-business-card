@@ -4,7 +4,7 @@ import '../Assets/Nav.css';
 function Nav() {
   return (
     <div className='Navbar'>
-        <h2>E-Business Card </h2>
+        <h2>eBusiness Card </h2>
     </div>
   )
 }

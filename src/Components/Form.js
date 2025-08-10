@@ -11,8 +11,14 @@ function Form() {
 
   const Handle = (e) => {
     e.preventDefault();
-    setShowCard(true);
-    console.log(showCard);
+    if(!userInformation.fullname || !userInformation.position || !userInformation.company || !userInformation.contact || !userInformation.address || !userInformation.dp){
+      alert("Fill up all the inputs!")
+    } else{
+      setShowCard(true);
+      console.log(showCard);
+
+    }
+  
   }
  
   return (
@@ -22,37 +28,50 @@ function Form() {
 
             <label>Full Name:
               <input type='text' 
+                name='fullname'
                 onChange={e => setuserInformation({...userInformation, fullname:e.target.value})}
                 required/>
             </label>
 
             <label>Position:
               <input type='text' 
+              name='position'
               onChange={ e => setuserInformation({...userInformation, position:e.target.value})}
               required/>
             </label>
 
             <label>Company:
               <input type='text' 
+              name='company'
               onChange={ e => setuserInformation({...userInformation, company:e.target.value})}
               required/>
             </label>
 
              <label>Contact #:
-              <input type='number' 
+              <input type='number'
+              name='contact' 
               onChange={e => setuserInformation({...userInformation, contact:e.target.value})}
               required/>
             </label>
 
             <label > Address:
               <input type='text' 
+              name='address'
               onChange={e => setuserInformation({...userInformation, address:e.target.value})}
               required/>
             </label>
 
             <label > Profile Picture:
-              <input type='file' accept='image/png'
-              onChange={e => setuserInformation({...userInformation, dp:e.target.value})}
+              <input type='file' accept='image/png' name='dp'
+              onChange={e => {
+                const file = e.target.files[0];
+                if (file) {
+                  setuserInformation({
+                    ...userInformation,
+                    dp: URL.createObjectURL(file) 
+                  });
+                }
+              }}
               />
             </label>
 

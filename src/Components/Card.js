@@ -7,12 +7,12 @@ function Card() {
 
   const { userInformation, showCard} = useContext(userInfo);
 
-
   return (
     <div className='card-container'>
       <h3>eBusiness Card</h3>
       
-      {showCard && 
+      {showCard ?  
+        
         <div className='card'>
               <div className='info'>
                 {userInformation.fullname}<br/>
@@ -24,29 +24,32 @@ function Card() {
                   
               </div>
               <div className='image'>
-
+                {userInformation.dp && (
+                  <img
+                    src={userInformation.dp}
+                    alt="Profile"
+                    style={{
+                      width: "80px",
+                      height: "80px",
+                      objectFit: "cover",
+                      borderRadius: "50%"
+                    }}
+                  />
+                  
+                  
+               
+                )}
               </div>
         </div>
+
+        :
+
+         <p>Fill up the form</p>
+
       }
-
-
-
-
-      <p>Fill up the form</p>
-
-
-
-
-
-
-
-
-
-      
-
-
     </div>
   )
 }
+
 
 export default Card
