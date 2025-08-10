@@ -1,9 +1,10 @@
 .Navbar{
-    width: 100%;
+    width: 98%;
     height: 10%;
     background-color: rgb(2, 30, 169);
     border-radius: 25px;
     margin-top: 10px;
+    margin: auto;
 }
 
 h2{

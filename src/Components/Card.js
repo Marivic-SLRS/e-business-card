@@ -1,11 +1,31 @@
-import React from 'react'
+import React, { createElement } from 'react'
 import '../Assets/Card.css'
 import { userInfo } from './Content'
-import { useContext } from 'react'
+import { useContext, useRef} from 'react'
+import html2canvas from 'html2canvas'
 
 function Card() {
 
   const { userInformation, showCard} = useContext(userInfo);
+  const cardRef = useRef();
+
+  const Down = (e) => {
+    e.preventDefault();
+    const cardElement = cardRef.current;
+
+    html2canvas(cardElement , {scale :2})
+    .then( (canvas) => {
+      const link = document.createElement("a");
+      link.download = 'eBusinessCard.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    })
+    .catch((err) => {
+      console.log("Error", err)
+    })
+
+
+  }
 
   return (
     <div className='card-container'>
@@ -13,17 +33,16 @@ function Card() {
       
       {showCard ?  
         
-        <div className='card'>
+        <>
+          <div className='card' ref={cardRef}>
               <div className='info'>
                 {userInformation.fullname}<br/>
                 {userInformation.position}<br/>
                 {userInformation.company}<br/>
                 {userInformation.contact}<br/>
-                {userInformation.address}<br/>
-
-                  
+                {userInformation.address}<br/>   
               </div>
-              <div className='image'>
+              <div className='image' >
                 {userInformation.dp && (
                   <img
                     src={userInformation.dp}
@@ -35,12 +54,15 @@ function Card() {
                       borderRadius: "50%"
                     }}
                   />
-                  
-                  
-               
                 )}
               </div>
-        </div>
+          </div>
+
+          <div className='btn-group'>
+            <button onClick={Down}>Download</button>
+          </div>
+        
+        </>
 
         :
 
