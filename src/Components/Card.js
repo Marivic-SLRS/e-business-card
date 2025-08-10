@@ -44,7 +44,7 @@ function Card() {
 
         :
 
-         <p>Fill up the form</p>
+         <p className='message'>Fill up the form</p>
 
       }
     </div>
